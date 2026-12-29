@@ -20,6 +20,7 @@ export class RageClickFixer {
 
     this.clicks = [];
     this.started = false;
+    this.highlights = null;
     this.handleClick = this.handleClick.bind(this);
     this.overlayApi = null;
     this.helperEl = null;
@@ -28,6 +29,7 @@ export class RageClickFixer {
   start() {
     if (this.started) return;
     this.started = true;
+    this.highlights = new Map();
 
     if (this.options.overlay) {
       this.overlayApi = createOverlay();
@@ -46,6 +48,8 @@ export class RageClickFixer {
     this.started = false;
     document.removeEventListener("click", this.handleClick, true);
     this.clicks = [];
+    for (const cancel of this.highlights.values()) cancel();
+    this.highlights = null;
     this.overlayApi?.root.remove();
     this.overlayApi?.style.remove();
     this.overlayApi = null;
@@ -58,6 +62,7 @@ export class RageClickFixer {
   }
 
   handleClick(event) {
+    if (!this.started) return;
     const now = Date.now();
     const target = event.target;
 
@@ -94,14 +99,18 @@ export class RageClickFixer {
       nearestWorking
     });
 
+    // Listeners can stop, restart, or click again during synchronous dispatch.
+    this.clicks = [];
+    const sessionHighlights = this.highlights;
     if (this.options.exportEvents) {
       emitEvent(payload);
+      if (this.highlights !== sessionHighlights) return;
     }
 
     if (this.overlayApi) {
       this.overlayApi.totalEvents += 1;
       updateOverlay(this.overlayApi, {
-        clusterSize: this.clicks.length,
+        clusterSize: cluster.count,
         lastReason: classification.reason,
         totalEvents: this.overlayApi.totalEvents
       });
@@ -117,11 +126,9 @@ export class RageClickFixer {
     }
 
     if (nearestWorking && this.options.autoGuide) {
-      highlightElement(nearestWorking);
+      highlightElement(nearestWorking, sessionHighlights);
       nearestWorking.scrollIntoView({ behavior: "smooth", block: "center" });
     }
-
-    this.clicks = [];
   }
 }
 
