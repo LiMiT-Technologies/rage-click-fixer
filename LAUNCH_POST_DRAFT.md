@@ -11,7 +11,7 @@ It can:
 - emit structured browser events for logging
 
 Repo:
-https://github.com/limitwebdesign/rage-click-fixer
+https://github.com/viorelbrisc/rage-click-fixer
 
 Author:
 https://www.limit.ro/viorel-brisc.html

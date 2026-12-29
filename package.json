@@ -9,13 +9,13 @@
     "name": "Viorel Ciprian Brisc",
     "url": "https://www.limit.ro/viorel-brisc.html"
   },
-  "homepage": "https://github.com/limitwebdesign/rage-click-fixer",
+  "homepage": "https://github.com/viorelbrisc/rage-click-fixer",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/limitwebdesign/rage-click-fixer.git"
+    "url": "git+https://github.com/viorelbrisc/rage-click-fixer.git"
   },
   "bugs": {
-    "url": "https://github.com/limitwebdesign/rage-click-fixer/issues"
+    "url": "https://github.com/viorelbrisc/rage-click-fixer/issues"
   },
   "scripts": {
     "start": "python -m http.server 8080",
